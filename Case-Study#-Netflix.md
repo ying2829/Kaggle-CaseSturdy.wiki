@@ -42,11 +42,14 @@ After the correlation coefficients calculation, we can find the value is -0.04. 
 I have different angles to answer this question, please see the following:
 a) The number of different languages( multiple language or single language)
 ```SQL
-SELECT 
+WITH cte AS (SELECT 
 CASE WHEN REGEXP_CONTAINS(Language, r"/") THEN "multiple language"
 ELSE "single language"
 END AS catergory
-FROM `netflix-421114.CaseStudy_Netflix.Netflix`
+FROM `netflix-421114.CaseStudy_Netflix.Netflix`)
+SELECT catergory,COUNT(*)
+FROM cte
+GROUP BY catergory
 ```
 b) The 
 
