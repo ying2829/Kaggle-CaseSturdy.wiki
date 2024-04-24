@@ -37,7 +37,20 @@ Therefore, we can say both Anthology/ Dark comedy anf Heist film/ Thriller are h
 SELECT CORR(Runtime,IMDB_Score)
 FROM `netflix-421114.CaseStudy_Netflix.Netflix`
 ```
+After the correlation coefficients calculation, we can find the value is -0.04. Therefore, we can say this statement is false because there is non-relation correlation.
 4. What is the distribution of movies across different languages?
+I have different angles to answer this question, please see the following:
+a) The number of different languages( multiple language or single language)
+```SQL
+SELECT 
+CASE WHEN REGEXP_CONTAINS(Language, r"/") THEN "multiple language"
+ELSE "single language"
+END AS catergory
+FROM `netflix-421114.CaseStudy_Netflix.Netflix`
+```
+b) The 
+
+
 5. What is the trend in the number of releases over the years?
 6. Which year had the highest average IMDB score?
 7. Are movies in certain languages rated higher on average?
