@@ -108,7 +108,7 @@ HAVING AVG(IMDB_Score)>6.27
 ORDER BY Language,AVG(IMDB_Score) DESC
 ```
 <img width="289" alt="image" src="https://github.com/ying2829/Kaggle-CaseSturdy/assets/162821565/cf8609d3-2810-45fa-a352-8bedaff7a502">
-
+Therefore, from the data, we can say that as long as the movie has English as a language can have at least 7.
 8. What is the distribution of IMDB scores?
 9. What is the most common genre on Netflix?
 ```SQL
