@@ -81,8 +81,42 @@ ORDER BY cte.year_premiere
 <img width="284" alt="image" src="https://github.com/ying2829/Kaggle-CaseSturdy/assets/162821565/04e0a214-1935-4070-9403-412f190b3ec5">
 
 6. Which year had the highest average IMDB score?
-
+```SQL
+WITH cte AS (SELECT 
+Title,Genre,REGEXP_EXTRACT(Premiere, r'\w+ \d+, (\d+)') AS year_premiere,
+Runtime,IMDB_Score,Language
+FROM `netflix-421114.CaseStudy_Netflix.Netflix`)
+SELECT year_premiere,AVG(IMDB_Score) AS avg_score
+FROM cte
+GROUP BY cte.year_premiere
+HAVING cte.year_premiere IS NOT NULL
+ORDER BY AVG(IMDB_Score) DESC
+```
+Therefore, the highest average is in 2015.
 7. Are movies in certain languages rated higher on average?
+First, I use this to fetch the average of IMDB score.
+```SQL
+SELECT AVG(IMDB_Score)
+FROM `netflix-421114.CaseStudy_Netflix.Netflix`
+```
+Then I use the following query to filter the average IMDB score of each language that lower than the average.
+```SQL
+SELECT Language,AVG(IMDB_Score) AS avg_score
+FROM `netflix-421114.CaseStudy_Netflix.Netflix`
+GROUP BY Language
+HAVING AVG(IMDB_Score)>6.27
+ORDER BY Language,AVG(IMDB_Score) DESC
+```
+<img width="289" alt="image" src="https://github.com/ying2829/Kaggle-CaseSturdy/assets/162821565/cf8609d3-2810-45fa-a352-8bedaff7a502">
+
 8. What is the distribution of IMDB scores?
 9. What is the most common genre on Netflix?
+```SQL
+SELECT Genre, COUNT (*) AS amount
+FROM `netflix-421114.CaseStudy_Netflix.Netflix`
+GROUP BY Genre
+ORDER BY COUNT (*) DESC
+```
+<img width="284" alt="image" src="https://github.com/ying2829/Kaggle-CaseSturdy/assets/162821565/8fa16bb4-8fac-4808-9bff-6486920f0213">
+
 10. What is the average runtime of movies released in different months?
