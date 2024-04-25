@@ -40,7 +40,7 @@ FROM `netflix-421114.CaseStudy_Netflix.Netflix`
 After the correlation coefficients calculation, we can find the value is -0.04. Therefore, we can say this statement is false because there is non-relation correlation.
 4. What is the distribution of movies across different languages?
 I have different angles to answer this question, please see the following:
-a) The number of different languages( multiple language or single language)
+a) The number of different languages(multiple language or single language)
 ```SQL
 WITH cte AS (SELECT 
 CASE WHEN REGEXP_CONTAINS(Language, r"/") THEN "multiple language"
@@ -53,11 +53,35 @@ GROUP BY catergory
 ```
 <img width="283" alt="image" src="https://github.com/ying2829/Kaggle-CaseSturdy/assets/162821565/63baa8f4-f19a-4708-9d10-88dbabf529f9">
 
-b) The 
-
+b) Language distribution by genre
+```SQL
+WITH cte AS (SELECT Genre,
+CASE WHEN REGEXP_CONTAINS(Language, r"/") THEN "multiple language"
+ELSE "single language"
+END AS catergory
+FROM `netflix-421114.CaseStudy_Netflix.Netflix`)
+SELECT Genre,catergory,COUNT(*)
+FROM cte
+GROUP BY Genre,catergory
+```
+<img width="431" alt="image" src="https://github.com/ying2829/Kaggle-CaseSturdy/assets/162821565/f4107150-c9eb-427b-9fdc-a2b2a5713418">
 
 5. What is the trend in the number of releases over the years?
+```SQL
+WITH cte AS (SELECT 
+Title,Genre,REGEXP_EXTRACT(Premiere, r'\w+ \d+, (\d+)') AS year_premiere,
+Runtime,IMDB_Score,Language
+FROM `netflix-421114.CaseStudy_Netflix.Netflix`)
+SELECT year_premiere,COUNT(*)
+FROM cte
+GROUP BY cte.year_premiere
+HAVING cte.year_premiere IS NOT NULL
+ORDER BY cte.year_premiere
+```
+<img width="284" alt="image" src="https://github.com/ying2829/Kaggle-CaseSturdy/assets/162821565/04e0a214-1935-4070-9403-412f190b3ec5">
+
 6. Which year had the highest average IMDB score?
+
 7. Are movies in certain languages rated higher on average?
 8. What is the distribution of IMDB scores?
 9. What is the most common genre on Netflix?
