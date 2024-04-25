@@ -51,6 +51,8 @@ SELECT catergory,COUNT(*)
 FROM cte
 GROUP BY catergory
 ```
+<img width="283" alt="image" src="https://github.com/ying2829/Kaggle-CaseSturdy/assets/162821565/63baa8f4-f19a-4708-9d10-88dbabf529f9">
+
 b) The 
 
 
