@@ -100,6 +100,7 @@ ORDER BY AVG(IMDB_Score) DESC
 Therefore, the highest average was in 2015.
 
 7. Are movies in certain languages rated higher on average?
+
 First, I use this to fetch the average of IMDB score.
 ```BigQuery
 SELECT AVG(IMDB_Score)
