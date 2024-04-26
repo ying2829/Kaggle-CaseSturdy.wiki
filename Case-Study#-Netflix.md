@@ -126,7 +126,7 @@ ORDER BY COUNT (*) DESC
 ```
 <img width="284" alt="image" src="https://github.com/ying2829/Kaggle-CaseSturdy/assets/162821565/8fa16bb4-8fac-4808-9bff-6486920f0213">
 
-9. What is the average runtime of movies released in different months?
+8. What is the average runtime of movies released in different months?
 ```SQL
 WITH cte AS (SELECT 
 Title,Genre,REGEXP_EXTRACT(Premiere, r'(\w+) \d+, \d+') AS month_premiere,
