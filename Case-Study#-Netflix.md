@@ -109,8 +109,7 @@ ORDER BY Language,AVG(IMDB_Score) DESC
 ```
 <img width="289" alt="image" src="https://github.com/ying2829/Kaggle-CaseSturdy/assets/162821565/cf8609d3-2810-45fa-a352-8bedaff7a502">
 Therefore, from the data, we can say that as long as the movie has English as a language can have at least 7.
-8. What is the distribution of IMDB scores?
-9. What is the most common genre on Netflix?
+8. What is the most common genre on Netflix?
 ```SQL
 SELECT Genre, COUNT (*) AS amount
 FROM `netflix-421114.CaseStudy_Netflix.Netflix`
@@ -119,4 +118,32 @@ ORDER BY COUNT (*) DESC
 ```
 <img width="284" alt="image" src="https://github.com/ying2829/Kaggle-CaseSturdy/assets/162821565/8fa16bb4-8fac-4808-9bff-6486920f0213">
 
-10. What is the average runtime of movies released in different months?
+9. What is the average runtime of movies released in different months?
+```SQL
+WITH cte AS (SELECT 
+Title,Genre,REGEXP_EXTRACT(Premiere, r'(\w+) \d+, \d+') AS month_premiere,
+Runtime,IMDB_Score,Language
+FROM `netflix-421114.CaseStudy_Netflix.Netflix`),
+cte1 AS (SELECT Title,Genre,
+ CASE WHEN cte.month_premiere = 'January' THEN 1
+    WHEN cte.month_premiere = 'February' THEN 2
+    WHEN cte.month_premiere = 'March' THEN 3
+    WHEN cte.month_premiere = 'April' THEN 4
+    WHEN cte.month_premiere = 'May' THEN 5
+    WHEN cte.month_premiere = 'June' THEN 6
+    WHEN cte.month_premiere = 'July' THEN 7
+    WHEN cte.month_premiere = 'August' THEN 8
+    WHEN cte.month_premiere = 'September' THEN 9
+    WHEN cte.month_premiere = 'October' THEN 10
+    WHEN cte.month_premiere = 'November' THEN 11
+    WHEN cte.month_premiere = 'December' THEN 12
+    ELSE NULL
+    END AS month,Runtime,IMDB_Score,Language
+    FROM cte)
+    SELECT month,ROUND(AVG(Runtime))AS avg_runtime
+    FROM cte1
+    GROUP BY month
+    HAVING month IS NOT NULL
+    ORDER BY month
+```
+<img width="231" alt="image" src="https://github.com/ying2829/Kaggle-CaseSturdy/assets/162821565/b2f25a3b-84b9-4518-bf65-91d62b5a67f1">
