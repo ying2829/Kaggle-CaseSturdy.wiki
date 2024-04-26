@@ -38,15 +38,18 @@ WHERE avg_runtime=149
 Therefore, we can say both Anthology/ Dark comedy anf Heist film/ Thriller are highest average runtime movie. And, the average runtime is 149 mins.
 
 3. Are longer movies rated higher on IMDB?
-```SQL
+```BigqQuery
 SELECT CORR(Runtime,IMDB_Score)
 FROM `netflix-421114.CaseStudy_Netflix.Netflix`
 ```
 After the correlation coefficients calculation, we can find the value is -0.04. Therefore, we can say this statement is false because there is non-relation correlation.
+
 4. What is the distribution of movies across different languages?
+
 I have different angles to answer this question, please see the following:
+
 a) The number of different languages(multiple language or single language)
-```SQL
+```BigQuery
 WITH cte AS (SELECT 
 CASE WHEN REGEXP_CONTAINS(Language, r"/") THEN "multiple language"
 ELSE "single language"
