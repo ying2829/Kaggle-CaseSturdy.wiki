@@ -11,6 +11,7 @@ GROUP BY Genre
 <img width="236" alt="image" src="https://github.com/ying2829/Kaggle-CaseSturdy/assets/162821565/1653d12f-ca26-4abc-a2a6-e865fa6bf47c">
 
 2. Which genre has the highest average runtime?
+
 In this case, I generate the temporary table about the average runtime for each genre. And, then I found the highest average runtime is 149.
 ```sql
 WITH cte AS (SELECT Genre,ROUND(Avg(Runtime)) AS avg_runtime
@@ -21,7 +22,7 @@ FROM cte
 ```
 <img width="113" alt="image" src="https://github.com/ying2829/Kaggle-CaseSturdy/assets/162821565/3bdbdba1-e8f3-46a2-a9ec-9eaa5ab8ee17">
 Then following up this table, I change it slightly to see the name of the genre.
-```sql
+``SQL
 WITH cte AS (SELECT Genre,ROUND(Avg(Runtime)) AS avg_runtime
 FROM `netflix-421114.CaseStudy_Netflix.Netflix`
 GROUP BY Genre)
