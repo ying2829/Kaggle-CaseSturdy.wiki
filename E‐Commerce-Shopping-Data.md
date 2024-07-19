@@ -1,3 +1,5 @@
+Based on this case study: https://www.kaggle.com/datasets/prachi13/customer-analytics
+
 * What was Customer Rating? And was the product delivered on time?
 
 A: So, the average rate for the customer is 2.9. And, I also divided by gender to see if there is any difference. Therefore, in code 2, you can see the data group by the gender, however there is no significant different between genders.
